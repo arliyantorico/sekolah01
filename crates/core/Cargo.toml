@@ -1,0 +1,21 @@
+[package]
+name = "sekolah-core"
+version.workspace = true
+edition = "2024"
+description = "Core utilities and shared types for School Management System"
+
+[dependencies]
+tokio = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }
+config = { workspace = true }
+validator = { workspace = true }
+async-trait = { workspace = true }
+
+[dev-dependencies]
+tokio-test = "0.4"

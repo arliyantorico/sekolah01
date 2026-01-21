@@ -1,0 +1,16 @@
+[package]
+name = "sekolah-domain"
+version.workspace = true
+edition = "2024"
+description = "Domain entities and business logic for School Management System"
+
+[dependencies]
+sekolah-core = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+validator = { workspace = true }
+async-trait = { workspace = true }
+sea-orm = { workspace = true }

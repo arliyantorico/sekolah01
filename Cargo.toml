@@ -1,0 +1,109 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/domain",
+    "crates/infrastructure",
+    "backend",
+    "database",
+
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["School Management Team"]
+license = "MIT"
+repository = "https://github.com/your-org/sekolah01"
+
+[workspace.dependencies]
+# ==========================================
+# 🏛️ CORE RUNTIME & ASYNC ENGINE
+# ==========================================
+tokio = { version = "1.44", features = ["full"] }
+thiserror = "2.0"
+anyhow = "1.0"
+config = "0.14"
+clap = { version = "4.5", features = ["derive", "env"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# ==========================================
+# 🔌 API GATEWAY & COMMUNICATION
+# ==========================================
+axum = { version = "0.8", features = ["ws", "multipart", "macros"] }
+axum-extra = { version = "0.10", features = ["typed-header", "cookie"] }
+tower = { version = "0.5", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "compression-gzip", "fs"] }
+tonic = "0.12"
+tonic-build = "0.12"
+async-graphql = "7.0"
+async-graphql-axum = "7.0"
+utoipa = { version = "5.3", features = ["axum_extras"] }
+utoipa-swagger-ui = { version = "8.1", features = ["axum"] }
+utoipa-redoc = { version = "5.0", features = ["axum"] }
+
+# ==========================================
+# 💾 DATA FABRIC (PERSISTENCE)
+# ==========================================
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "chrono", "json"] }
+sea-orm = { version = "1.1", features = ["sqlx-postgres", "runtime-tokio-rustls", "macros", "with-chrono", "with-json", "with-uuid"] }
+sea-orm-migration = { version = "1.1", features = ["sqlx-postgres", "runtime-tokio-rustls"] }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+opendal = { version = "0.51", features = ["services-fs", "services-s3", "services-memory"] }
+
+# ==========================================
+# 🛡️ SECURITY & IDENTITY
+# ==========================================
+argon2 = "0.5"
+pasetors = "0.7"
+jsonwebtoken = "9.3"
+casbin = "2.6"
+
+# ==========================================
+# 🔭 OBSERVABILITY
+# ==========================================
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-opentelemetry = "0.27"
+opentelemetry = { version = "0.26", features = ["trace"] }
+
+# ==========================================
+# 📦 SERIALIZATION & VALIDATION
+# ==========================================
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+validator = { version = "0.19", features = ["derive"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+
+# ==========================================
+# 🖥️ FRONTEND (DIOXUS)
+# ==========================================
+dioxus = { version = "0.6", features = ["web", "router"] }
+dioxus-fullstack = "0.6"
+
+# ==========================================
+# 🔧 UTILITIES
+# ==========================================
+dotenvy = "0.15"
+rand = "0.8"
+regex = "1.11"
+futures = "0.3"
+async-trait = "0.1"
+once_cell = "1.20"
+bytes = "1.9"
+reqwest = { version = "0.12", features = ["json"] }
+
+# Workspace internal crates
+sekolah-core = { path = "crates/core" }
+sekolah-domain = { path = "crates/domain" }
+sekolah-infrastructure = { path = "crates/infrastructure" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
